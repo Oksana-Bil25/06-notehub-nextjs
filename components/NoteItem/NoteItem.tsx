@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link"; // Додаємо цей імпорт
+import Link from "next/link";
 import css from "./NoteItem.module.css";
 import type { Note } from "@/types/note";
 
@@ -13,18 +13,27 @@ const NoteItem = ({ note, onDelete }: NoteItemProps) => {
   return (
     <li className={css.listItem}>
       <h2 className={css.title}>{note.title}</h2>
-      <p className={css.content}>{note.content}</p>
+      <p className={css.content}>
+        {note.content.length > 100
+          ? `${note.content.substring(0, 100)}...`
+          : note.content}
+      </p>
 
       <div className={css.footer}>
-        <span className={css.tag}>{note.tag}</span>
+        {note.tag && <span className={css.tag}>{note.tag}</span>}
 
-        {/* Додаємо контейнер для кнопок дії */}
         <div className={css.actions}>
           <Link href={`/notes/${note.id}`} className={css.detailsLink}>
             View details
           </Link>
 
-          <button className={css.button} onClick={() => onDelete(note.id)}>
+          <button
+            className={css.button}
+            onClick={(e) => {
+              e.preventDefault();
+              onDelete(note.id);
+            }}
+          >
             Delete
           </button>
         </div>

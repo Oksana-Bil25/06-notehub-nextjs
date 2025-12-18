@@ -15,10 +15,10 @@
 }
 
 .content {
-  flex-grow: 1; /* ЦЕЙ РЯДОК розштовхує заголовок і футер */
+  flex-grow: 1;
   margin-bottom: 16px;
   color: #374151;
-  overflow: hidden; /* Щоб довгий текст не вилазив */
+  overflow: hidden;
 }
 
 .footer {
@@ -31,14 +31,17 @@
 .actions {
   display: flex;
   align-items: center;
+  width: 100%;
   gap: 12px;
 }
 
 .detailsLink {
   font-size: 0.85rem;
-  color: #3b82f6; /* Гарний синій колір */
   text-decoration: none;
   font-weight: 500;
+  margin-left: auto;
+  text-decoration: none;
+  color: #2563eb;
 }
 
 .detailsLink:hover {

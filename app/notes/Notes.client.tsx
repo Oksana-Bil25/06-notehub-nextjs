@@ -1,18 +1,20 @@
 "use client";
-import css from "./NotesPage.module.css";
 
-import NoteList from "@/components/NoteList/NoteList";
+import css from "./NotesPage.module.css";
+import { useState, useEffect, ChangeEvent } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { useState, useEffect } from "react";
-import Pagination from "@/components/Pagination/Pagination";
-import SearchBox from "@/components/SearchBox/SearchBox";
 import { useDebounce } from "use-debounce";
 import toast, { Toaster } from "react-hot-toast";
-import Loader from "@/components/Loader/Loader";
+
+import LoadingIndicator from "@/components/LoadingIndicator/LoadingIndicator";
 import ErrorMessage from "@/components/ErrorMessage/ErrorMessage";
-import useModalControl from "@/components/hooks/useModalControl";
+import NoteList from "@/components/NoteList/NoteList";
+import Pagination from "@/components/Pagination/Pagination";
+import SearchBox from "@/components/SearchBox/SearchBox";
 import Modal from "@/components/Modal/Modal";
 import NoteForm from "@/components/NoteForm/NoteForm";
+
+import useModalControl from "@/components/hooks/useModalControl";
 import { fetchNotes } from "@/lib/api";
 
 export default function NotesClient() {
@@ -23,7 +25,8 @@ export default function NotesClient() {
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ["notes", searchTextDebounce, currentPage],
-    queryFn: () => fetchNotes(searchTextDebounce, currentPage),
+    queryFn: () =>
+      fetchNotes({ search: searchTextDebounce, page: currentPage }),
     placeholderData: keepPreviousData,
   });
 
@@ -33,8 +36,8 @@ export default function NotesClient() {
     }
   }, [data]);
 
-  const handleSearch = (value: string) => {
-    setSearchText(value);
+  const handleSearch = (e: ChangeEvent<HTMLInputElement>) => {
+    setSearchText(e.target.value);
     setCurrentPage(1);
   };
 
@@ -46,7 +49,8 @@ export default function NotesClient() {
   return (
     <div className={css.app}>
       <header className={css.toolbar}>
-        <SearchBox search={searchText} onChange={handleSearch} />
+        <SearchBox value={searchText} onChange={handleSearch} />
+
         {data && data.totalPages > 1 && (
           <Pagination
             totalPages={data.totalPages}
@@ -58,13 +62,18 @@ export default function NotesClient() {
           Create note +
         </button>
       </header>
+
       <Toaster />
+
       {isError && <ErrorMessage />}
-      {isLoading && <Loader />}
+
+      {isLoading && <LoadingIndicator />}
+
       {data && <NoteList notes={data.notes} />}
+
       {isModalOpen && (
         <Modal onClose={closeModal}>
-          <NoteForm closeModal={closeModal} resetSearchBox={handleSearch} />
+          <NoteForm onClose={closeModal} />
         </Modal>
       )}
     </div>

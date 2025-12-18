@@ -11,7 +11,6 @@ async function Notes() {
 
   await queryClient.prefetchQuery({
     queryKey: ["notes", { search: "", page: 1 }],
-    // ВИПРАВЛЕНО: передаємо один об'єкт { search, page } замість двох окремих слів
     queryFn: () => fetchNotes({ search: "", page: 1 }),
   });
 
