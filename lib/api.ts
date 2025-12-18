@@ -1,5 +1,4 @@
 import axios from "axios";
-
 import type { Note, NoteFormData } from "../types/note";
 import type { FetchNotesResponse } from "../types/response";
 
