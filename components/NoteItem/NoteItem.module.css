@@ -1,0 +1,67 @@
+.listItem {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  min-height: 200px;
+}
+
+.title {
+  margin: 0 0 8px 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.content {
+  flex-grow: 1; /* ЦЕЙ РЯДОК розштовхує заголовок і футер */
+  margin-bottom: 16px;
+  color: #374151;
+  overflow: hidden; /* Щоб довгий текст не вилазив */
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.detailsLink {
+  font-size: 0.85rem;
+  color: #3b82f6; /* Гарний синій колір */
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.detailsLink:hover {
+  text-decoration: underline;
+}
+
+.tag {
+  font-size: 0.85rem;
+  padding: 4px 8px;
+  background: #ebeef3;
+  border-radius: 999px;
+}
+
+.button {
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
